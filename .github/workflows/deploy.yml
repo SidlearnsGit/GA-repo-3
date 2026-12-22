@@ -22,14 +22,14 @@ jobs:
       - name: outputs for another jobs
         id: env-id
         run: |
-          echo "env-output-name=${{env.MONGODB_USERNAME}}"" >> "$GITHUB_OUTPUT"
-          echo "env-output-password=${{env.MONGODB_PASSWORD}}"" >> "$GITHUB_OUTPUT"
+          echo "env-output-name=${{env.MONGODB_USERNAME}}" >> "$GITHUB_OUTPUT"
+          echo "env-output-password=${{env.MONGODB_PASSWORD}}" >> "$GITHUB_OUTPUT"
       - name: Get Code
         uses: actions/checkout@v7
       - name: Cache dependencies
         uses: actions/cache@v4
         with:
-          path: ~/.npm
+          path: node_modules
           key: npm-deps-${{ hashFiles('**/package-lock.json') }}
       - name: Install dependencies
         run: npm ci
