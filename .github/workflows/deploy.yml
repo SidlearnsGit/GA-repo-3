@@ -48,13 +48,13 @@ jobs:
   deploy:
     needs: test
     runs-on: ubuntu-latest
-    #environment: basicenv
+    environment: basicenv
     steps:
       - name: Output information
         run: |
           echo "${{env.MONGODB_DB_NAME}} "
-          echo "Mongodb username: ${{env.MONGODB_USERNAME}} "
-          echo "mongodb password: ${{env.MONGODB_PASSWORD}} "
+          echo "Mongodb username: ${{secrets.MONGODB_USERNAME}} "
+          echo "mongodb password: ${{secrets.MONGODB_PASSWORD}} "
       # - name: printing environment variables using job outputs
       #   run: |
       #     echo "test jobusername env: ${{needs.test.outputs.env_output-joblevel}}"
