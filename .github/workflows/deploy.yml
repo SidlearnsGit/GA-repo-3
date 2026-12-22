@@ -53,8 +53,8 @@ jobs:
       - name: Output information
         run: |
           echo "${{env.MONGODB_DB_NAME}} "
-          echo "Mongodb username: ${{env.MONGODB_USERNAME_SECRETS}} "
-          echo "mongodb password: ${{env.MONGODB_PASSWORD_SECRETS}} "
+          echo "Mongodb username: ${{env.MONGODB_USERNAME}} "
+          echo "mongodb password: ${{env.MONGODB_PASSWORD}} "
       # - name: printing environment variables using job outputs
       #   run: |
       #     echo "test jobusername env: ${{needs.test.outputs.env_output-joblevel}}"
