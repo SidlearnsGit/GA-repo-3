@@ -13,8 +13,8 @@ jobs:
       MONGODB_CLUSTER_ADDRESS: mymongocluster.wtrsq33.mongodb.net
       # MONGODB_USERNAME: nadhannagarusridhar_db_user
       # MONGODB_PASSWORD: vxi05nkf6U9HPO4C
-      MONGODB_USERNAME: ${{secrets.MONGODB_USERNAME}}
-      MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
+      MONGODB_USERNAME: ${{secrets.MONGODB_USERNAME_SECRETS}}
+      MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD_SECRETS}}
       PORT: 27017
     #environment: testing
     # outputs:
@@ -53,8 +53,8 @@ jobs:
       - name: Output information
         run: |
           echo "${{env.MONGODB_DB_NAME}} "
-          echo "${{secrets.MONGODB_USERNAME}} "
-          echo "${{secrets.MONGODB_PASSWORD}} "
+          echo "Mongodb username: ${{env.MONGODB_USERNAME_SECRETS}} "
+          echo "mongodb password: ${{env.MONGODB_PASSWORD_SECRETS}} "
       # - name: printing environment variables using job outputs
       #   run: |
       #     echo "test jobusername env: ${{needs.test.outputs.env_output-joblevel}}"
