@@ -13,13 +13,21 @@ jobs:
       MONGODB_USERNAME: nadhannagarusridhar_db_user
       MONGODB_PASSWORD: vxi05nkf6U9HPO4C
       PORT: 27017
-    environment: testing
+    #environment: testing
+    outputs:
+      env_output-joblevel: ${{steps.env-id.outputs.env-output-name}}
+      env-output-joblevel-pass: ${{steps.env-id.outputs.env-output-password}}
     runs-on: ubuntu-latest
     steps:
+      - name: outputs for another jobs
+        id: env-id
+        run: |
+          echo "env-output-name=${{env.MONGODB_USERNAME}}"" >> "$GITHUB_OUTPUT"
+          echo "env-output-password=${{env.MONGODB_PASSWORD}}"" >> "$GITHUB_OUTPUT"
       - name: Get Code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       - name: Cache dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@v4
         with:
           path: ~/.npm
           key: npm-deps-${{ hashFiles('**/package-lock.json') }}
@@ -43,3 +51,7 @@ jobs:
           echo "${{env.MONGODB_DB_NAME}} "
           echo "${{env.MONGODB_USERNAME}} "
           echo "${{env.MONGODB_PASSWORD}} "
+      - name: printing environment variables using job outputs
+        run: |
+          echo "test jobusername env: ${{needs.test.outputs.env_output-joblevel}}"
+          echo "test job password env: ${{needs.test.outputs.env-output-joblevel-pass}}"
