@@ -8,7 +8,7 @@ env:
   MONGODB_DB_NAME: mycluster
 jobs:
   test:
-    environment: basicenv
+    #environment: basicenv
     env:
       MONGODB_CLUSTER_ADDRESS: mymongocluster.wtrsq33.mongodb.net
       # MONGODB_USERNAME: nadhannagarusridhar_db_user
@@ -48,7 +48,7 @@ jobs:
   deploy:
     needs: test
     runs-on: ubuntu-latest
-    environment: basicenv
+    #environment: basicenv
     steps:
       - name: Output information
         run: |
