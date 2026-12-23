@@ -22,13 +22,16 @@ jobs:
  job-01:
     #environment: basicenv
     runs-on: ubuntu-latest
+    env:
+      mongousername: ${{secrets.MONGODB_USERNAME}}
+      mongopassword: ${{secrets.MONGODB_PASSWORD}}
     steps:
       - name: Output information
         run: |
           echo "clusteraddress:  ${{inputs.env_secrets}}"
           echo "${{inputs.env-input}} "
-          echo "Mongodb username: ${{secrets.MONGODB_USERNAME}} "
-          echo "mongodb password: ${{secrets.MONGODB_PASSWORD}} "
+          echo "Mongodb username: ${{env.mongousername}} "
+          echo "mongodb password: ${{env.mongopassword}} "
       # - name: printing environment variables using job outputs
       #   run: |
       #     echo "test jobusername env: ${{needs.test.outputs.env_output-joblevel}}"
