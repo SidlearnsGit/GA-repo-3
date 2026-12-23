@@ -51,7 +51,6 @@ jobs:
   deploy:
     needs: test
     uses: ./.github/workflows/reusable-workflow.yml
-    environment: basicenv
     with: 
       env-input: mycluster
       env_secrets: mymongocluster.wtrsq33.mongodb.net
