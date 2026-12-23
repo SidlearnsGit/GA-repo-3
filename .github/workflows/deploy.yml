@@ -50,7 +50,7 @@ jobs:
     uses: ./.github/workflows/reusable-workflow.yml
     with: 
       env-input: mycluster
+      env_secrets: mymongocluster.wtrsq33.mongodb.net
     secrets:
-      env_secrets: env.MONGODB_CLUSTER_ADDRESS
       env_secrets2: env.MONGODB_USERNAME
       env_secrets3: env.MONGODB_PASSWORD    
