@@ -11,12 +11,12 @@ jobs:
   test:
     environment: basicenv
     env:
-    #    MONGODB_CLUSTER_ADDRESS: mymongocluster.wtrsq33.mongodb.net
-    #    MONGODB_USERNAME: ${{secrets.MONGODB_USERNAME}}
-    #    MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
+       MONGODB_CLUSTER_ADDRESS: mymongocluster.wtrsq33.mongodb.net
+       MONGODB_USERNAME: ${{secrets.MONGODB_USERNAME}}
+       MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
       # MONGODB_USERNAME: ${{secrets.MONGODB_USERNAME_SECRETS}}
       # MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD_SECRETS}}
-      PORT: 27017
+       PORT: 27017
     #environment: testing
     # outputs:
     #   env_output-joblevel: ${{steps.env-id.outputs.env-output-name}}
@@ -46,8 +46,8 @@ jobs:
       - name: Output information for environment variables
         run: |
           echo "${{env.MONGODB_DB_NAME}} "
-          echo "${{secrets.MONGODB_USERNAME}} "
-          echo "${{secrets.MONGODB_PASSWORD}} "
+          echo "${{env.MONGODB_USERNAME}} "
+          echo "${{env.MONGODB_PASSWORD}} "
   deploy:
     needs: test
     uses: ./.github/workflows/reusable-workflow.yml
