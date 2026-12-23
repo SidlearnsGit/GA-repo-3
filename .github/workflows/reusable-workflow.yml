@@ -10,15 +10,13 @@ on:
       env_secrets:
         description: using the secrets for cluster address
         required: true
-        type: string
       env_secrets2:
         description: using the secrets for username
         required: true
-        type: string
       env_secrets3:
         description: using the secrets for password
         required: true
-        type: string
+        
 jobs:
  job-01:
     runs-on: ubuntu-latest
