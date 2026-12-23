@@ -18,11 +18,10 @@ on:
         description: using the secrets for password
         required: true
     outputs:
-      value: ${{jobs.job-01_id.outputs.job-otput}}
+      value: jobs.job-01.outputs.job-otput
         
 jobs:
  job-01:
-    id: job-01_id
     environment: basicenv
     runs-on: ubuntu-latest
     outputs:
