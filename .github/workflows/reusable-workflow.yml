@@ -13,10 +13,10 @@ on:
     secrets:
       env_secrets2:
         description: using the secrets for username
-        required: false
+        required: true
       env_secrets3:
         description: using the secrets for password
-        required: false
+        required: true
         
 jobs:
  job-01:

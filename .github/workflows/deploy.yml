@@ -51,7 +51,7 @@ jobs:
   deploy:
     needs: test
     uses: ./.github/workflows/reusable-workflow.yml
-    secrets: inherit
+    #secrets: inherit
     with: 
       env-input: mycluster
       env_secrets: mymongocluster.wtrsq33.mongodb.net
