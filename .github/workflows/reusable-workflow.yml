@@ -10,13 +10,13 @@ on:
         description: using the secrets for cluster address
         required: true
         type: string
-    secrets:
-      env_secrets2:
-        description: using the secrets for username
-        required: true
-      env_secrets3:
-        description: using the secrets for password
-        required: true
+    # secrets:
+    #   env_secrets2:
+    #     description: using the secrets for username
+    #     required: true
+    #   env_secrets3:
+    #     description: using the secrets for password
+    #     required: true
         
 jobs:
  job-01:
@@ -27,8 +27,8 @@ jobs:
         run: |
           echo "clusteraddress:  ${{inputs.env_secrets}}"
           echo "${{inputs.env-input}} "
-          echo "Mongodb username: ${{secrets.env_secrets2}} "
-          echo "mongodb password: ${{secrets.env_secrets3}} "
+          echo "Mongodb username: ${{secrets.MONGODB_USERNAME}} "
+          echo "mongodb password: ${{secrets.MONGODB_PASSWORD}} "
       # - name: printing environment variables using job outputs
       #   run: |
       #     echo "test jobusername env: ${{needs.test.outputs.env_output-joblevel}}"

@@ -54,6 +54,6 @@ jobs:
     with: 
       env-input: mycluster
       env_secrets: mymongocluster.wtrsq33.mongodb.net
-    secrets:
-      env_secrets2: ${{secrets.MONGODB_USERNAME}}
-      env_secrets3: ${{secrets.MONGODB_PASSWORD}}   
+    secrets: inherit
+      # env_secrets2: ${{secrets.MONGODB_USERNAME}}
+      # env_secrets3: ${{secrets.MONGODB_PASSWORD}}   
