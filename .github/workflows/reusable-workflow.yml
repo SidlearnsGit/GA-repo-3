@@ -18,7 +18,8 @@ on:
         description: using the secrets for password
         required: true
     outputs:
-      value: ${{jobs.job-01.outputs.job-output}}
+      output-name:
+       value: ${{jobs.job-01.outputs.job-output}}
         
 jobs:
  job-01:
