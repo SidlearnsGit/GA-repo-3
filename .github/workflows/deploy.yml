@@ -47,15 +47,10 @@ jobs:
           echo "${{env.MONGODB_PASSWORD}} "
   deploy:
     needs: test
-    runs-on: ubuntu-latest
-    environment: basicenv
-    steps:
-      - name: Output information
-        run: |
-          echo "${{env.MONGODB_DB_NAME}} "
-          echo "Mongodb username: ${{secrets.MONGODB_USERNAME}} "
-          echo "mongodb password: ${{secrets.MONGODB_PASSWORD}} "
-      # - name: printing environment variables using job outputs
-      #   run: |
-      #     echo "test jobusername env: ${{needs.test.outputs.env_output-joblevel}}"
-      #     echo "test job password env: ${{needs.test.outputs.env-output-joblevel-pass}}"
+    uses: ./.github/workflows/reusable-workflow.yml
+    with: 
+      env-input: mycluster
+    secrets:
+      env_secrets: env.MONGODB_CLUSTER_ADDRESS
+      env_secrets2: env.MONGODB_USERNAME
+      env_secrets3: env.MONGODB_PASSWORD    
