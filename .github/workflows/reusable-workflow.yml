@@ -25,7 +25,7 @@ jobs:
     steps:
       - name: Output information
         run: |
-          echo "clusteraddress: ${{inputs.env_secrets}}"
+          echo "clusteraddress:  ${{inputs.env_secrets}}"
           echo "${{inputs.env-input}} "
           echo "Mongodb username: ${{secrets.env_secrets2}} "
           echo "mongodb password: ${{secrets.env_secrets3}} "
