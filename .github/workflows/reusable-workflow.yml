@@ -10,28 +10,28 @@ on:
         description: using the secrets for cluster address
         required: true
         type: string
-    # secrets:
-    #   env_secrets2:
-    #     description: using the secrets for username
-    #     required: true
-    #   env_secrets3:
-    #     description: using the secrets for password
-    #     required: true
+    secrets:
+      env_secrets2:
+        description: using the secrets for username
+        required: false
+      env_secrets3:
+        description: using the secrets for password
+        required: false
         
 jobs:
  job-01:
-    environment: basicenv
+    #environment: basicenv
     runs-on: ubuntu-latest
-    env:
-      mongousername: ${{secrets.MONGODB_USERNAME}}
-      mongopassword: ${{secrets.MONGODB_PASSWORD}}
+    # env:
+    #   mongousername: ${{secrets.MONGODB_USERNAME}}
+    #   mongopassword: ${{secrets.MONGODB_PASSWORD}}
     steps:
       - name: Output information
         run: |
           echo "clusteraddress:  ${{inputs.env_secrets}}"
           echo "${{inputs.env-input}} "
-          echo "Mongodb username: ${{env.mongousername}} "
-          echo "mongodb password: ${{env.mongopassword}} "
+          echo "Mongodb username: ${{secrets.env_secrets2}} "
+          echo "mongodb password: ${{secrets.env_secrets3}} "
       # - name: printing environment variables using job outputs
       #   run: |
       #     echo "test jobusername env: ${{needs.test.outputs.env_output-joblevel}}"
