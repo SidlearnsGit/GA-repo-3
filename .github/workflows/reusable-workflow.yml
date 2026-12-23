@@ -20,7 +20,7 @@ on:
         
 jobs:
  job-01:
-    environment: basicenv
+    #environment: basicenv
     runs-on: ubuntu-latest
     steps:
       - name: Output information
