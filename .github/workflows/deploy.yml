@@ -57,4 +57,9 @@ jobs:
     with: 
       env-input: mycluster
       env_secrets: mymongocluster.wtrsq33.mongodb.net
+    steps:
+      - name: output display of reusable flow
+        run: echo "${{needs.job-01.outputs.value}}"
+
+    
       

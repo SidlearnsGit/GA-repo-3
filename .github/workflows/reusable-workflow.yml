@@ -17,11 +17,15 @@ on:
       env_secrets3:
         description: using the secrets for password
         required: true
+    outputs:
+      value: ${{jobs.job-01.outputs.job-otput}}
         
 jobs:
  job-01:
     environment: basicenv
     runs-on: ubuntu-latest
+    outputs:
+      job-output: ${{steps.output-id.outputs.reuse_output}}
     # env:
     #   mongousername: ${{secrets.MONGODB_USERNAME}}
     #   mongopassword: ${{secrets.MONGODB_PASSWORD}}
@@ -32,6 +36,9 @@ jobs:
           echo "${{inputs.env-input}} "
           echo "Mongodb username: ${{secrets.env_secrets2}} "
           echo "mongodb password: ${{secrets.env_secrets3}} "
+      - name: reusable otput information
+        id: output-id
+        run: echo "reuse_output="reusable workflow is being called to caller_workflow"" >> "$GITHUB_OUTPUT"
       # - name: printing environment variables using job outputs
       #   run: |
       #     echo "test jobusername env: ${{needs.test.outputs.env_output-joblevel}}"
