@@ -20,7 +20,7 @@ on:
         required: true
         type: string
 jobs:
-job-01:
+ job-01:
     runs-on: ubuntu-latest
     steps:
       - name: Output information
