@@ -49,16 +49,17 @@ jobs:
           echo "${{env.MONGODB_USERNAME}} "
           echo "${{env.MONGODB_PASSWORD}} "
   deploy:
+    needs: test
     uses: ./.github/workflows/reusable-workflow.yml
-    needs: [test,job-01]
     secrets: 
       env_secrets2: ${{secrets.MONGODB_USERNAME}}
       env_secrets3: ${{secrets.MONGODB_PASSWORD}}   
     with: 
       env-input: mycluster
       env_secrets: mymongocluster.wtrsq33.mongodb.net
+  output-job: 
+    needs: deploy
     steps:
-      - name: output display of reusable flow
-        run: echo "${{needs.job-01.outputs.value}}"
-    
+        - name: output display of reusable flow
+          run: echo "${{needs.job-01.outputs.value}}"
       
