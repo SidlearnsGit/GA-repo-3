@@ -21,7 +21,7 @@ jobs:
          path: node_modules
          key: node-modules-${{hashfiles('**/package-lock.json')}}
       - name: install dependencies
-        if: steps.dependency-id.outputs.cache-hit == 'false'
+        if: steps.dependency-id.outputs.cache-hit != 'true'
         run: npm ci
       - name: run test
         run: npm test
