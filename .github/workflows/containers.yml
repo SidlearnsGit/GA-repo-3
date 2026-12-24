@@ -4,25 +4,27 @@ on:
     branches:
       - master
       - dev
-env:
-  MONGODB_DB_NAME: mycluster-01
+# env:
+#   MONGODB_DB_NAME: mycluster-01
 jobs:
   
   container-job:
-    environment: basicenv
+    # environment: basicenv
     env:
-      MONGODB_CLUSTER_ADDRESS: mymongocluster.wtrsq33.mongodb.net
-      MONGODB_USERNAME: ${{secrets.MONGODB_USERNAME}}
-      MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
+      # MONGODB_CLUSTER_ADDRESS: mymongocluster.wtrsq33.mongodb.net
+      # MONGODB_USERNAME: ${{secrets.MONGODB_USERNAME}}
+      # MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
       PORT: 27017
     runs-on: ubuntu-latest
+    containers: 
+      image: vensid007/ga_container_workflow:latest
     steps:
       - name: get Code
         uses: actions/checkout@v7
-      - name: install nodejs software
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
+      # - name: install nodejs software
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: 24
       - name: dependency caching
         id: dependency-id
         uses: actions/cache@v4
