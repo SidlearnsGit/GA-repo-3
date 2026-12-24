@@ -19,8 +19,8 @@ jobs:
     container: 
       image: vensid007/ga_container_workflow:latest
     steps:
-      - name: get Code
-        uses: actions/checkout@v7
+      # - name: get Code
+      #   uses: actions/checkout@v7
       # - name: install nodejs software
       #   uses: actions/setup-node@v4
       #   with:
