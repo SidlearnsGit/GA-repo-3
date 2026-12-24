@@ -18,9 +18,16 @@ jobs:
     runs-on: ubuntu-latest
     container: 
       image: vensid007/ga_container_workflow:latest
+    services:
+      mongodb:
+        image: mongo
+        env:
+          MONGO_INITDB_ROOT_USERNAME: root
+          MONGO_INITDB_ROOT_PASSWORD: example
+        
     steps:
-      # - name: get Code
-      #   uses: actions/checkout@v7
+      - name: get Code
+        uses: actions/checkout@v7
       - name: install nodejs software
         uses: actions/setup-node@v4
         with:
