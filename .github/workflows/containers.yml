@@ -16,7 +16,7 @@ jobs:
       # MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
       PORT: 27017
     runs-on: ubuntu-latest
-    containers: 
+    container: 
       image: vensid007/ga_container_workflow:latest
     steps:
       - name: get Code
