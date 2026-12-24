@@ -5,13 +5,13 @@ on:
       - master
       - dev
 env:
-  MONGODB_DB_NAME: mycluster-01
+  MONGODB_DB_NAME: mongodb
 jobs:
   
   container-job:
     environment: basicenv
     env:
-      MONGODB_CLUSTER_ADDRESS: mymongocluster.wtrsq33.mongodb.net
+      MONGODB_CLUSTER_ADDRESS: mongodb
       MONGODB_USERNAME: ${{secrets.MONGODB_USERNAME}}
       MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
       PORT: 27017
@@ -22,8 +22,8 @@ jobs:
       mongodb:
         image: mongo
         env:
-          MONGO_INITDB_ROOT_USERNAME: root
-          MONGO_INITDB_ROOT_PASSWORD: example
+          MONGO_INITDB_ROOT_USERNAME: ${{secrets.MONGODB_USERNAME}}
+          MONGO_INITDB_ROOT_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
         
     steps:
       - name: get Code
