@@ -46,7 +46,7 @@ jobs:
         if: steps.dependency-id.outputs.cache-hit != 'true'
         run: npm install
       - name: Run server
-        run: npm start & npx wait-on http://127.0.0.1:$PORT
+        run: npm start & npx wait-on mongodb:$PORT
       - name: run test
         run: npm test
       - name: upload artifacts
