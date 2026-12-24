@@ -21,10 +21,10 @@ jobs:
     steps:
       # - name: get Code
       #   uses: actions/checkout@v7
-      - name: install nodejs software
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
+      # - name: install nodejs software
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: 24
       - name: dependency caching
         id: dependency-id
         uses: actions/cache@v4
