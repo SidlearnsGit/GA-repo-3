@@ -22,8 +22,8 @@ jobs:
       mongodb:
         image: mongo
         env:
-          MONGO_INITDB_ROOT_USERNAME: ${{secrets.MONGODB_USERNAME}}
-          MONGO_INITDB_ROOT_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
+          MONGO_INITDB_ROOT_USERNAME: ${{env.MONGODB_USERNAME}}
+          MONGO_INITDB_ROOT_PASSWORD: ${{env.MONGODB_PASSWORD}}
         
     steps:
       - name: get Code
