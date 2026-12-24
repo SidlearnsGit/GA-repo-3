@@ -11,23 +11,23 @@ jobs:
   container-job:
     environment: basicenv
     env:
-      MONGODB_DB_NAME: mongodb
-      MONGODB_CONNECTION_PROTOCOL: mongodb
-      MONGODB_CLUSTER_ADDRESS: mongodb
-      MONGODB_USERNAME: root
-      MONGODB_PASSWORD: root
-      PORT: 8080
+      #MONGODB_DB_NAME: mongodb
+      #MONGODB_CONNECTION_PROTOCOL: mongodb+srv
+      MONGODB_CLUSTER_ADDRESS: mymongocluster.wtrsq33.mongodb.net
+      MONGODB_USERNAME: ${{secrets.MONGODB_USERNAME}}
+      MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
+      PORT: 27017
     runs-on: ubuntu-latest
-    # container: 
-    #   image: vensid007/ga_container_workflow:latest
-    services:
-      mongodb:
-        image: mongo
-        ports:
-          - 27017:27017
-        env:
-          MONGO_INITDB_ROOT_USERNAME: root
-          MONGO_INITDB_ROOT_PASSWORD: root
+    container: 
+      image: vensid007/ga_container_workflow:latest
+    # services:
+    #   mongodb:
+    #     image: mongo
+    #     ports:
+    #       - 27017:27017
+    #     env:
+    #       MONGO_INITDB_ROOT_USERNAME: root
+    #       MONGO_INITDB_ROOT_PASSWORD: root
         
     steps:
       - name: get Code
@@ -46,7 +46,7 @@ jobs:
         if: steps.dependency-id.outputs.cache-hit != 'true'
         run: npm install
       - name: Run server
-        run: npm start & npx wait-on mongodb:$PORT
+        run: npm start & npx wait-on http://127.0.0.1:$PORT
       - name: run test
         run: npm test
       - name: upload artifacts
