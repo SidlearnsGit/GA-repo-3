@@ -19,12 +19,12 @@ jobs:
     container: 
       image: vensid007/ga_container_workflow:latest
     steps:
-      # - name: get Code
-      #   uses: actions/checkout@v7
-      # - name: install nodejs software
-      #   uses: actions/setup-node@v4
-      #   with:
-      #     node-version: 24
+      - name: get Code
+        uses: actions/checkout@v7
+      - name: install nodejs software
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - name: dependency caching
         id: dependency-id
         uses: actions/cache@v4
@@ -33,7 +33,7 @@ jobs:
          key: node-modules-${{hashfiles('**/package-lock.json')}}
       - name: install dependencies
         if: steps.dependency-id.outputs.cache-hit != 'true'
-        run: npm ci
+        run: npm install
       - name: Run server
         run: npm start & npx wait-on http://127.0.0.1:$PORT
       - name: run test
