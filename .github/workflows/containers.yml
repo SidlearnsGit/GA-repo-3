@@ -6,28 +6,27 @@ on:
       - dev
 env:
   MONGODB_DB_NAME: mongodb
-jobs:
-  
+jobs: 
   container-job:
     environment: basicenv
     env:
-      #MONGODB_DB_NAME: mongodb
-      #MONGODB_CONNECTION_PROTOCOL: mongodb+srv
-      MONGODB_CLUSTER_ADDRESS: mymongocluster.wtrsq33.mongodb.net
+      MONGODB_DB_NAME: mongodb
+      MONGODB_CONNECTION_PROTOCOL: mongodb
+      MONGODB_CLUSTER_ADDRESS: mongodb
       MONGODB_USERNAME: ${{secrets.MONGODB_USERNAME}}
       MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
       PORT: 27017
     runs-on: ubuntu-latest
     container: 
       image: vensid007/ga_container_workflow:latest
-    # services:
-    #   mongodb:
-    #     image: mongo
-    #     ports:
-    #       - 27017:27017
-    #     env:
-    #       MONGO_INITDB_ROOT_USERNAME: root
-    #       MONGO_INITDB_ROOT_PASSWORD: root
+    services:
+      mongodb:
+        image: mongo
+        # ports:
+        #   - 27017:27017
+        env:
+          MONGO_INITDB_ROOT_USERNAME: nadhannagarusridhar_db_user
+          MONGO_INITDB_ROOT_PASSWORD: vxi05nkf6U9HPO4C
         
     steps:
       - name: get Code
