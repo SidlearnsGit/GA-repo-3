@@ -9,25 +9,25 @@ on:
 jobs:
   
   container-job:
-    environment: basicenv
+    #environment: basicenv
     env:
       MONGODB_DB_NAME: mongodb
       MONGODB_CONNECTION_PROTOCOL: mongodb+srv
       MONGODB_CLUSTER_ADDRESS: 127.0.0.1:27017
-      MONGODB_USERNAME: ${{secrets.MONGODB_USERNAME}}
-      MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
+      MONGODB_USERNAME: root
+      MONGODB_PASSWORD: root
       PORT: 8080
     runs-on: ubuntu-latest
-    container: 
-      image: vensid007/ga_container_workflow:latest
+    # container: 
+    #   image: vensid007/ga_container_workflow:latest
     services:
       mongodb:
         image: mongo
         ports:
           - 27017:27017
         env:
-          MONGO_INITDB_ROOT_USERNAME: ${{secrets.MONGODB_USERNAME}}
-          MONGO_INITDB_ROOT_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
+          MONGO_INITDB_ROOT_USERNAME: root
+          MONGO_INITDB_ROOT_PASSWORD: root
         
     steps:
       - name: get Code
