@@ -18,8 +18,9 @@ jobs:
       MONGODB_PASSWORD: root
       PORT: 8080
     runs-on: ubuntu-latest
-    # container: 
-    #   image: vensid007/ga_container_workflow:latest
+    container: 
+      image: vensid007/ga_container_workflow:latest
+      MONGODB_DB_NAME: mongodb
     services:
       mongodb:
         image: mongo
